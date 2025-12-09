@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Словарь эмоционального сленга</title>
+    <style>
+        /* --- Основные стили (CSS) --- */
+        :root {
+            --primary: #6366f1; /* Фиолетовый */
+            --primary-dark: #4f46e5;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-secondary: #64748b;
+            --border-color: #e2e8f0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            min-height: 100vh; /* Чтобы футер прижимался вниз при малом контенте */
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-top: 40px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: var(--text-main);
+        }
+
+        p.subtitle {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+
+        /* --- Поиск и Подсказки --- */
+        .search-wrapper {
+            position: sticky;
+            top: 20px;
+            z-index: 1000;
+            margin-bottom: 30px;
+            background: transparent;
+        }
+
+        .input-group {
+            position: relative; 
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+            border-radius: 12px;
+            background: var(--card-bg);
+        }
+
+        input#searchInput {
+            width: 100%;
+            padding: 16px 24px;
+            font-size: 1.1rem;
+            border: 2px solid transparent;
+            border-radius: 12px;
+            background-color: var(--card-bg);
+            color: var(--text-main);
+            outline: none;
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+        }
+
+        input#searchInput:focus {
+            border-color: var(--primary);
+        }
+
+        .suggestions-box {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-top: none;
+            border-radius: 0 0 12px 12px;
+            max-height: 300px;
+            overflow-y: auto;
+            display: none;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .suggestion-item {
+            padding: 12px 24px;
+            cursor: pointer;
+            border-bottom: 1px solid #f1f5f9;
+            transition: background 0.2s;
+            color: var(--text-main);
+        }
+
+        .suggestion-item:last-child {
+            border-bottom: none;
+        }
+
+        .suggestion-item:hover {
+            background-color: #eff6ff;
+            color: var(--primary-dark);
+        }
+
+        .match-highlight {
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        /* --- Таблица --- */
+        .table-container {
+            background: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border-color);
+            position: relative;
+            z-index: 1;
+            flex-grow: 1; /* Чтобы таблица занимала свободное место */
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background-color: #f1f5f9;
+        }
+
+        th {
+            text-align: left;
+            padding: 18px 24px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        td {
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--border-color);
+            vertical-align: top;
+        }
+
+        tr:last-child td { border-bottom: none; }
+        tr:hover td { background-color: #f8fafc; }
+
+        .col-term {
+            width: 30%;
+            font-weight: 700;
+            color: var(--primary-dark);
+            font-size: 1.1rem;
+        }
+
+        .col-def { width: 70%; color: var(--text-main); }
+
+        #noResults {
+            display: none;
+            text-align: center;
+            padding: 40px;
+            color: var(--text-secondary);
+        }
+
+        /* Футер */
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+        
+        /* Стилизация подписи */
+        .signature {
+            font-weight: 600;
+            color: var(--primary); /* Фиолетовый цвет из переменных */
+            text-decoration: none;
+        }
+
+        /* Мобильная адаптивность */
+        @media (max-width: 600px) {
+            h1 { font-size: 2rem; }
+            th { display: none; }
+            td { display: block; width: 100%; padding: 10px 20px; border: none; box-sizing: border-box; }
+            .col-term { padding-top: 20px; color: var(--primary); font-size: 1.25rem; }
+            .col-def { padding-bottom: 20px; border-bottom: 1px solid var(--border-color); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Эмоциональный сленг</h1>
+            <p class="subtitle">Толковый словарь языка 2020-х годов</p>
+        </header>
+
+        <div class="search-wrapper">
+            <div class="input-group">
+                <input type="text" id="searchInput" placeholder="Начните вводить слово..." autocomplete="off">
+                <div id="suggestions" class="suggestions-box"></div>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th class="col-term">Сленгизм</th>
+                        <th class="col-def">Толкование</th>
+                    </tr>
+                </thead>
+                <tbody id="dictionaryBody">
+                    <!-- JS вставит данные -->
+                </tbody>
+            </table>
+            <div id="noResults">Ничего не найдено ¯\_(ツ)_/¯</div>
+        </div>
+        
+        <footer>
+            <p>made by <span class="signature">shepi</span></p>
+        </footer>
+    </div>
+
+    <script>
+        // --- Данные ---
+        const dictionary = [
+            { term: "Агонь / Огонь", def: "Высшая похвала, нечто потрясающее." },
+            { term: "Агриться", def: "Злиться, проявлять агрессию." },
+            { term: "Аффтар жжот", def: "Одобрение, восхищение (олдовый сленг)." },
+            { term: "База", def: "Фундаментальная истина, с которой невозможно спорить; одобрение." },
+            { term: "Балдеть", def: "Предаваться радости, наслаждению или очень любить что-то." },
+            { term: "Бесит", def: "Вызывает сильное раздражение." },
+            { term: "Боль", def: "Чувство разочарования, жалости, досады (метафорически)." },
+            { term: "Бомбический", def: "Великолепный, взрывной." },
+            { term: "Бомбить", def: "Сильно злиться, раздражаться; чувствовать сильное и неконтролируемое недовольство." },
+            { term: "Бомбит по-чёрному", def: "Очень сильная злость." },
+            { term: "Буллить", def: "Изводить, мучить кого-либо нападками, травля." },
+            { term: "Вау", def: "Эффект удивления, восхищения." },
+            { term: "Вайбить", def: "Наслаждаться атмосферой, быть на одной волне." },
+            { term: "Вкрашнуться / Втюриться", def: "Влюбиться в кого-то." },
+            { term: "Веселняк", def: "Весело." },
+            { term: "Выбешивать", def: "Доводить до состояния бешенства, раздражения." },
+            { term: "Вывозить", def: "Справляться с ситуацией, терпеть." },
+            { term: "Выносить мозг", def: "Надоедать, устраивать скандалы, читать нотации." },
+            { term: "Вычислить по IP", def: "Угроза деанонимизации (часто ироничная)." },
+            { term: "Грузить", def: "Навязчиво рассказывать о проблемах, вызывая у собеседника тоску." },
+            { term: "Грустняк", def: "Грустно, печально." },
+            { term: "Душнить", def: "Надоедать, раздражать, действовать на нервы занудством." },
+            { term: "Душный", def: "Скучный, нудный, придирчивый человек." },
+            { term: "Жесть", def: "Нечто вызывающее шок, ужас или сильное восхищение." },
+            { term: "Жёсткий", def: "Интенсивный, сильный, иногда жестокий." },
+            { term: "Загоняться", def: "Переживать, нервничать, накручивать себя." },
+            { term: "Зашло", def: "Понравилось, пришлось по вкусу." },
+            { term: "Исполнять", def: "Шалить, хулиганить, делать что-то странное." },
+            { term: "Кайфовать", def: "Испытывать удовольствие, наслаждение, блаженство." },
+            { term: "Калить", def: "Раздражать, злить." },
+            { term: "Камень с души", def: "Чувство облегчения." },
+            { term: "Капец / Копец", def: "Сильное удивление, шок, конец чему-либо." },
+            { term: "Крашиться", def: "Вылетать (о программе) или влюбляться." },
+            { term: "Кричать", def: "Выражать сильные эмоции (восторг, шок) в тексте (напр. КАПСОМ)." },
+            { term: "Кринж", def: "Ситуация или действие, вызывающее испанский стыд." },
+            { term: "Кринжевать / Кринжовать", def: "Испытывать чувство острого стыда, неловкости за другого." },
+            { term: "Кринжовый", def: "Постыдный, вызывающий неловкость." },
+            { term: "Крысить", def: "Хитрить, обманывать, действовать исподтишка." },
+            { term: "Лойсить", def: "Любить, испытывать симпатию, ставить лайк." },
+            { term: "Лыбиться", def: "Улыбаться (часто неуместно)." },
+            { term: "Мощь", def: "Нечто, вызывающее восторг и уважение своей силой." },
+            { term: "На грани кринжа", def: "Почти стыдно, очень рискованно." },
+            { term: "Ныть", def: "Расстраиваться, жаловаться." },
+            { term: "Обалденный", def: "Восхитительный." },
+            { term: "Осадить", def: "Заставить человека успокоиться, поставить на место." },
+            { term: "Откисать", def: "Наслаждаться отдыхом, расслабляться." },
+            { term: "Офигенный", def: "Потрясающий, отличный." },
+            { term: "Офигеть", def: "Сильно удивиться." },
+            { term: "Очковать", def: "Бояться, волноваться." },
+            { term: "Падать со смеху", def: "Очень сильно смеяться." },
+            { term: "Париться", def: "Переживать, нервничать из-за проблем." },
+            { term: "Пищать", def: "Плаксиво жаловаться или выражать восторг." },
+            { term: "Плакать", def: "Метафорически: испытывать умиление, жалость или отчаяние." },
+            { term: "Плюсовать", def: "Выражать согласие." },
+            { term: "Попутать", def: "Совершить необдуманный поступок, потерять страх." },
+            { term: "Пранковать", def: "Шутить, разыгрывать." },
+            { term: "Прикалываться", def: "Шутить." },
+            { term: "Пушка", def: "Отлично, великолепно." },
+            { term: "Разводить сырость", def: "Плакать." },
+            { term: "Рвать шаблон", def: "Ломать стереотипы, сильно удивлять." },
+            { term: "Респектовать", def: "Уважать, выражать признание." },
+            { term: "Ржать", def: "Очень громко и искренне смеяться." },
+            { term: "Ржач", def: "Нечто очень смешное." },
+            { term: "Ржачный", def: "Очень смешной." },
+            { term: "Рофлить", def: "Смеяться, подшучивать над кем-то." },
+            { term: "Скамить", def: "Обманывать (обычно на деньги или выгоду)." },
+            { term: "Скукота", def: "Тоска, отсутствие интереса." },
+            { term: "Стебать / Стебаться", def: "Насмехаться, иронизировать." },
+            { term: "Тащиться", def: "Сильно радоваться, восхищаться чем-либо." },
+            { term: "Тильтануть", def: "Разозлиться, выйти из себя (чаще в играх) из-за неудачи." },
+            { term: "Тошниловка", def: "Скучное место или невкусная еда." },
+            { term: "Трава не расти", def: "Полное безразличие к последствиям." },
+            { term: "Треш", def: "Нечто отвратительное, безумное или низкокачественное." },
+            { term: "Трешманить", def: "Вести себя вызывающе, провокационно, часто на эмоциях." },
+            { term: "Трешовый", def: "Безумный, плохой, странный." },
+            { term: "Троллить", def: "Насмехаться, провоцировать в интернете." },
+            { term: "Угарать", def: "Сильно смеяться над чем-то." },
+            { term: "Улыбнуть", def: "Вызвать улыбку (например: «это меня улыбнуло»)." },
+            { term: "Файтиться", def: "Драться, сражаться." },
+            { term: "Факап", def: "Провал, неудача." },
+            { term: "Френдить", def: "Добавлять в друзья, ладить." },
+            { term: "Хавать", def: "Терпеть что-то неприятное или верить лжи." },
+            { term: "Хайпить", def: "Раздувать шумиху, вызывать интерес." },
+            { term: "Хейтить", def: "Испытывать ненависть, агрессивно не принимать." },
+            { term: "Читерить", def: "Жульничать, использовать нечестные приемы." },
+            { term: "Чмырить", def: "Унижать, гнобить." },
+            { term: "Шугаться", def: "Бояться, пугаться." },
+            { term: "Щемить", def: "Обижать, притеснять." }
+        ];
+
+        // Сортировка
+        dictionary.sort((a, b) => a.term.localeCompare(b.term));
+
+        const tbody = document.getElementById('dictionaryBody');
+        const searchInput = document.getElementById('searchInput');
+        const suggestionsBox = document.getElementById('suggestions');
+        const noResults = document.getElementById('noResults');
+
+        // Отрисовка таблицы
+        function renderTable(data) {
+            tbody.innerHTML = '';
+            if (data.length === 0) {
+                noResults.style.display = 'block';
+                return;
+            }
+            noResults.style.display = 'none';
+            data.forEach(item => {
+                const row = document.createElement('tr');
+                row.innerHTML = `<td class="col-term">${item.term}</td><td class="col-def">${item.def}</td>`;
+                tbody.appendChild(row);
+            });
+        }
+
+        // --- Логика поиска и подсказок ---
+
+        searchInput.addEventListener('input', (e) => {
+            const val = e.target.value.toLowerCase().trim();
+            
+            // Фильтрация (поиск по всему)
+            const filteredData = dictionary.filter(item => {
+                return item.term.toLowerCase().includes(val) || 
+                       item.def.toLowerCase().includes(val);
+            });
+            renderTable(filteredData);
+
+            // Логика подсказок
+            suggestionsBox.innerHTML = '';
+            if (val.length > 0) {
+                const matches = dictionary.filter(item => item.term.toLowerCase().includes(val));
+                
+                if (matches.length > 0) {
+                    showSuggestions(matches, val);
+                } else {
+                    hideSuggestions();
+                }
+            } else {
+                hideSuggestions();
+            }
+        });
+
+        function showSuggestions(matches, inputVal) {
+            matches.slice(0, 7).forEach(match => {
+                const div = document.createElement('div');
+                div.className = 'suggestion-item';
+                
+                const regex = new RegExp(`(${inputVal})`, 'gi');
+                const highlightedTerm = match.term.replace(regex, '<span class="match-highlight">$1</span>');
+                
+                div.innerHTML = highlightedTerm;
+
+                div.addEventListener('click', () => {
+                    searchInput.value = match.term;
+                    hideSuggestions();
+                    
+                    const exactMatch = dictionary.filter(i => i.term === match.term);
+                    renderTable(exactMatch);
+                });
+
+                suggestionsBox.appendChild(div);
+            });
+            
+            suggestionsBox.style.display = 'block';
+            searchInput.style.borderRadius = '12px 12px 0 0';
+        }
+
+        function hideSuggestions() {
+            suggestionsBox.style.display = 'none';
+            searchInput.style.borderRadius = '12px';
+        }
+
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.search-wrapper')) {
+                hideSuggestions();
+            }
+        });
+
+        renderTable(dictionary);
+    </script>
+</body>
+</html>
