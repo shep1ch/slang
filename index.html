@@ -6,18 +6,19 @@
     <meta name="color-scheme" content="dark"> 
     <title>Словарь эмоционального сленга</title>
     <style>
+        /* --- ЦВЕТОВАЯ ПАЛИТРА (DARK MODE) --- */
         :root {
-            --bg-color: #1e1f21;  
-            --card-bg: #1e293b;      
-            --card-hover: #334155;   
+            --bg-color: #0f172a;       /* Slate 900 */
+            --card-bg: #1e293b;        /* Slate 800 */
+            --card-hover: #334155;     
             
-            --text-main: #e2e8f0;    
+            --text-main: #e2e8f0;      
             --text-secondary: #94a3b8; 
             
-            --primary: #818cf8;    
-            --primary-glow: rgba(129, 140, 248, 0.25); 
+            --primary: #818cf8;        /* Indigo 400 */
+            --primary-glow: rgba(129, 140, 248, 0.25);
             
-            --border-color: #334155; 
+            --border-color: #334155;   
         }
 
         body {
@@ -30,20 +31,10 @@
             min-height: 100vh;
         }
 
-        
-        ::-webkit-scrollbar {
-            width: 10px;
-        }
-        ::-webkit-scrollbar-track {
-            background: var(--bg-color);
-        }
-        ::-webkit-scrollbar-thumb {
-            background: var(--border-color);
-            border-radius: 5px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #475569;
-        }
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: var(--bg-color); }
+        ::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 5px; }
+        ::-webkit-scrollbar-thumb:hover { background: #475569; }
 
         .container {
             max-width: 900px;
@@ -54,7 +45,6 @@
             flex-direction: column;
         }
 
-        /* Шапка */
         header {
             text-align: center;
             margin-bottom: 40px;
@@ -74,7 +64,7 @@
             font-size: 1.1rem;
         }
 
-        /* --- Поиск и Подсказки --- */
+        /* --- Поиск --- */
         .search-wrapper {
             position: sticky;
             top: 20px;
@@ -103,25 +93,16 @@
             transition: all 0.3s ease;
         }
 
-        input#searchInput::placeholder {
-            color: #64748b;
-        }
+        input#searchInput::placeholder { color: #64748b; }
+        input#searchInput:focus { border-color: var(--primary); box-shadow: 0 0 0 4px var(--primary-glow); }
 
-        /* Эффект свечения при фокусе */
-        input#searchInput:focus {
-            border-color: var(--primary);
-            box-shadow: 0 0 0 4px var(--primary-glow);
-        }
-
-        /* Выпадающий список */
         .suggestions-box {
             position: absolute;
             top: 100%;
-            left: -1px; 
-            right: -1px;
+            left: -1px; right: -1px;
             background: var(--card-bg);
             border: 1px solid var(--border-color);
-            border-top: 1px solid var(--border-color); 
+            border-top: 1px solid var(--border-color);
             border-radius: 0 0 12px 12px;
             max-height: 300px;
             overflow-y: auto;
@@ -137,20 +118,9 @@
             transition: background 0.2s;
             color: var(--text-secondary);
         }
-
-        .suggestion-item:last-child {
-            border-bottom: none;
-        }
-
-        .suggestion-item:hover {
-            background-color: var(--card-hover);
-            color: var(--text-main);
-        }
-
-        .match-highlight {
-            font-weight: bold;
-            color: var(--primary);
-        }
+        .suggestion-item:last-child { border-bottom: none; }
+        .suggestion-item:hover { background-color: var(--card-hover); color: var(--text-main); }
+        .match-highlight { font-weight: bold; color: var(--primary); }
 
         /* --- Таблица --- */
         .table-container {
@@ -164,14 +134,8 @@
             flex-grow: 1;
         }
 
-        table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-
-        thead {
-            background-color: rgba(0, 0, 0, 0.2); 
-        }
+        table { width: 100%; border-collapse: collapse; }
+        thead { background-color: rgba(0, 0, 0, 0.2); }
 
         th {
             text-align: left;
@@ -192,23 +156,17 @@
         }
 
         tr:last-child td { border-bottom: none; }
-        
-        tr:hover td { 
-            background-color: var(--card-hover); 
-        }
+        tr:hover td { background-color: var(--card-hover); }
 
         .col-term {
             width: 30%;
             font-weight: 700;
-            color: var(--primary); 
+            color: var(--primary);
             font-size: 1.1rem;
-            text-shadow: 0 0 20px rgba(129, 140, 248, 0.1); 
+            text-shadow: 0 0 20px rgba(129, 140, 248, 0.1);
         }
 
-        .col-def { 
-            width: 70%; 
-            color: #cbd5e1; 
-        }
+        .col-def { width: 70%; color: #cbd5e1; }
 
         #noResults {
             display: none;
@@ -218,7 +176,6 @@
             font-size: 1.1rem;
         }
 
-        /* Футер */
         footer {
             text-align: center;
             margin-top: 40px;
@@ -228,37 +185,54 @@
             opacity: 0.8;
         }
         
-        .signature {
-            font-weight: 600;
-            color: var(--primary);
-            text-decoration: none;
-            transition: opacity 0.3s;
-        }
-        
-        .signature:hover {
-            opacity: 0.8;
-        }
+        .signature { font-weight: 600; color: var(--primary); text-decoration: none; transition: opacity 0.3s; }
+        .signature:hover { opacity: 0.8; }
 
-        /* Мобильная адаптивность */
+        /* --- ИСПРАВЛЕННАЯ МОБИЛЬНАЯ ВЕРСИЯ --- */
         @media (max-width: 600px) {
             h1 { font-size: 2rem; }
-            th { display: none; }
-            td { display: block; width: 100%; padding: 12px 24px; border: none; box-sizing: border-box; }
             
-            .col-term { 
-                padding-top: 24px; 
-                color: var(--primary); 
-                font-size: 1.25rem; 
-                padding-bottom: 4px;
+            /* Скрываем заголовки таблицы */
+            thead { display: none; }
+            
+            /* Превращаем строки в блоки */
+            tr {
+                display: block;
+                border-bottom: 1px solid var(--border-color); /* Линия теперь тут */
             }
             
-            .col-def { 
-                padding-bottom: 24px; 
-                border-bottom: 1px solid var(--border-color);
+            tr:last-child {
+                border-bottom: none;
+            }
+
+            /* Сбрасываем стили ячеек */
+            td {
+                display: block;
+                width: 100%;
+                border: none; /* Убираем границы у ячеек */
+                box-sizing: border-box;
+                padding-left: 20px;
+                padding-right: 20px;
+            }
+
+            /* Слово (Сленг) */
+            .col-term {
+                padding-top: 20px;
+                padding-bottom: 4px; /* Маленький отступ до описания */
+                color: var(--primary);
+                font-size: 1.25rem;
+            }
+
+            /* Толкование */
+            .col-def {
+                padding-top: 0;
+                padding-bottom: 20px; /* Отступ до следующей линии */
                 color: var(--text-secondary);
+                line-height: 1.5;
             }
             
-            tr:hover td { background-color: transparent; } 
+            /* Отключаем подсветку при наведении на мобильных, чтобы не мигало */
+            tr:hover td { background-color: transparent; }
         }
     </style>
 </head>
@@ -418,7 +392,7 @@
         searchInput.addEventListener('input', (e) => {
             const val = e.target.value.toLowerCase().trim();
             
-            // Фильтрация таблицы (ищем везде)
+            // Фильтрация таблицы
             const filteredData = dictionary.filter(item => {
                 return item.term.toLowerCase().includes(val) || 
                        item.def.toLowerCase().includes(val);
@@ -445,7 +419,6 @@
                 const div = document.createElement('div');
                 div.className = 'suggestion-item';
                 
-                // Подсветка совпадения
                 const regex = new RegExp(`(${inputVal})`, 'gi');
                 const highlightedTerm = match.term.replace(regex, '<span class="match-highlight">$1</span>');
                 
@@ -481,4 +454,3 @@
     </script>
 </body>
 </html>
-
