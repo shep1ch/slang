@@ -3,17 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="dark"> 
     <title>Словарь эмоционального сленга</title>
     <style>
-        /* --- Основные стили (CSS) --- */
         :root {
-            --primary: #6366f1; /* Фиолетовый */
-            --primary-dark: #4f46e5;
-            --bg-color: #f8fafc;
-            --card-bg: #ffffff;
-            --text-main: #1e293b;
-            --text-secondary: #64748b;
-            --border-color: #e2e8f0;
+            --bg-color: #1e1f21;  
+            --card-bg: #1e293b;      
+            --card-hover: #334155;   
+            
+            --text-main: #e2e8f0;    
+            --text-secondary: #94a3b8; 
+            
+            --primary: #818cf8;    
+            --primary-glow: rgba(129, 140, 248, 0.25); 
+            
+            --border-color: #334155; 
         }
 
         body {
@@ -23,17 +27,34 @@
             margin: 0;
             padding: 0;
             line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-color);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--border-color);
+            border-radius: 5px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #475569;
         }
 
         .container {
             max-width: 900px;
             margin: 0 auto;
             padding: 20px;
-            min-height: 100vh; /* Чтобы футер прижимался вниз при малом контенте */
+            min-height: 100vh;
             display: flex;
             flex-direction: column;
         }
 
+        /* Шапка */
         header {
             text-align: center;
             margin-bottom: 40px;
@@ -44,6 +65,8 @@
             font-size: 2.5rem;
             margin-bottom: 10px;
             color: var(--text-main);
+            font-weight: 800;
+            letter-spacing: -0.02em;
         }
 
         p.subtitle {
@@ -57,14 +80,14 @@
             top: 20px;
             z-index: 1000;
             margin-bottom: 30px;
-            background: transparent;
         }
 
         .input-group {
             position: relative; 
-            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.5);
             border-radius: 12px;
             background: var(--card-bg);
+            border: 1px solid var(--border-color);
         }
 
         input#searchInput {
@@ -80,31 +103,39 @@
             transition: all 0.3s ease;
         }
 
-        input#searchInput:focus {
-            border-color: var(--primary);
+        input#searchInput::placeholder {
+            color: #64748b;
         }
 
+        /* Эффект свечения при фокусе */
+        input#searchInput:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px var(--primary-glow);
+        }
+
+        /* Выпадающий список */
         .suggestions-box {
             position: absolute;
             top: 100%;
-            left: 0;
-            right: 0;
+            left: -1px; 
+            right: -1px;
             background: var(--card-bg);
             border: 1px solid var(--border-color);
-            border-top: none;
+            border-top: 1px solid var(--border-color); 
             border-radius: 0 0 12px 12px;
             max-height: 300px;
             overflow-y: auto;
             display: none;
-            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 15px 25px -5px rgba(0, 0, 0, 0.5);
+            z-index: 1001;
         }
 
         .suggestion-item {
-            padding: 12px 24px;
+            padding: 14px 24px;
             cursor: pointer;
-            border-bottom: 1px solid #f1f5f9;
+            border-bottom: 1px solid var(--border-color);
             transition: background 0.2s;
-            color: var(--text-main);
+            color: var(--text-secondary);
         }
 
         .suggestion-item:last-child {
@@ -112,8 +143,8 @@
         }
 
         .suggestion-item:hover {
-            background-color: #eff6ff;
-            color: var(--primary-dark);
+            background-color: var(--card-hover);
+            color: var(--text-main);
         }
 
         .match-highlight {
@@ -126,11 +157,11 @@
             background: var(--card-bg);
             border-radius: 12px;
             overflow: hidden;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
             border: 1px solid var(--border-color);
             position: relative;
             z-index: 1;
-            flex-grow: 1; /* Чтобы таблица занимала свободное место */
+            flex-grow: 1;
         }
 
         table {
@@ -139,7 +170,7 @@
         }
 
         thead {
-            background-color: #f1f5f9;
+            background-color: rgba(0, 0, 0, 0.2); 
         }
 
         th {
@@ -149,6 +180,7 @@
             color: var(--text-secondary);
             text-transform: uppercase;
             font-size: 0.85rem;
+            letter-spacing: 0.05em;
             border-bottom: 1px solid var(--border-color);
         }
 
@@ -156,25 +188,34 @@
             padding: 20px 24px;
             border-bottom: 1px solid var(--border-color);
             vertical-align: top;
+            transition: background 0.2s;
         }
 
         tr:last-child td { border-bottom: none; }
-        tr:hover td { background-color: #f8fafc; }
+        
+        tr:hover td { 
+            background-color: var(--card-hover); 
+        }
 
         .col-term {
             width: 30%;
             font-weight: 700;
-            color: var(--primary-dark);
+            color: var(--primary); 
             font-size: 1.1rem;
+            text-shadow: 0 0 20px rgba(129, 140, 248, 0.1); 
         }
 
-        .col-def { width: 70%; color: var(--text-main); }
+        .col-def { 
+            width: 70%; 
+            color: #cbd5e1; 
+        }
 
         #noResults {
             display: none;
             text-align: center;
             padding: 40px;
             color: var(--text-secondary);
+            font-size: 1.1rem;
         }
 
         /* Футер */
@@ -182,24 +223,42 @@
             text-align: center;
             margin-top: 40px;
             margin-bottom: 20px;
-            color: #94a3b8;
+            color: var(--text-secondary);
             font-size: 0.9rem;
+            opacity: 0.8;
         }
         
-        /* Стилизация подписи */
         .signature {
             font-weight: 600;
-            color: var(--primary); /* Фиолетовый цвет из переменных */
+            color: var(--primary);
             text-decoration: none;
+            transition: opacity 0.3s;
+        }
+        
+        .signature:hover {
+            opacity: 0.8;
         }
 
         /* Мобильная адаптивность */
         @media (max-width: 600px) {
             h1 { font-size: 2rem; }
             th { display: none; }
-            td { display: block; width: 100%; padding: 10px 20px; border: none; box-sizing: border-box; }
-            .col-term { padding-top: 20px; color: var(--primary); font-size: 1.25rem; }
-            .col-def { padding-bottom: 20px; border-bottom: 1px solid var(--border-color); }
+            td { display: block; width: 100%; padding: 12px 24px; border: none; box-sizing: border-box; }
+            
+            .col-term { 
+                padding-top: 24px; 
+                color: var(--primary); 
+                font-size: 1.25rem; 
+                padding-bottom: 4px;
+            }
+            
+            .col-def { 
+                padding-bottom: 24px; 
+                border-bottom: 1px solid var(--border-color);
+                color: var(--text-secondary);
+            }
+            
+            tr:hover td { background-color: transparent; } 
         }
     </style>
 </head>
@@ -331,7 +390,7 @@
             { term: "Щемить", def: "Обижать, притеснять." }
         ];
 
-        // Сортировка
+        // Сортировка по алфавиту
         dictionary.sort((a, b) => a.term.localeCompare(b.term));
 
         const tbody = document.getElementById('dictionaryBody');
@@ -359,7 +418,7 @@
         searchInput.addEventListener('input', (e) => {
             const val = e.target.value.toLowerCase().trim();
             
-            // Фильтрация (поиск по всему)
+            // Фильтрация таблицы (ищем везде)
             const filteredData = dictionary.filter(item => {
                 return item.term.toLowerCase().includes(val) || 
                        item.def.toLowerCase().includes(val);
@@ -386,6 +445,7 @@
                 const div = document.createElement('div');
                 div.className = 'suggestion-item';
                 
+                // Подсветка совпадения
                 const regex = new RegExp(`(${inputVal})`, 'gi');
                 const highlightedTerm = match.term.replace(regex, '<span class="match-highlight">$1</span>');
                 
